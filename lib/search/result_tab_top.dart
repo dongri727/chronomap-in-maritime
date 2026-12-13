@@ -1,10 +1,11 @@
 import 'package:acorn_client/acorn_client.dart';
 import 'package:chronomap_in_maritime/search/classic_view.dart';
 import 'package:chronomap_in_maritime/search/on_globe_view.dart';
-import 'package:chronomap_in_maritime/search/atlantic.dart';
-import 'package:chronomap_in_maritime/search/pacific.dart';
+import 'ocean/ocean_data.dart';
+import 'ocean/ocean_time_scene.dart';
 import 'package:chronomap_in_maritime/utils/theme.dart';
 import 'package:flutter/material.dart';
+import '../hints/search_hint_page.dart';
 import '../../index.dart';
 import '../../utils/navi_button.dart';
 
@@ -13,15 +14,11 @@ class ResultTabTop extends StatelessWidget {
   final List<Principal> listPrincipal;
   final List<int>? principalIds;
   final List<Map<String, dynamic>> maritimeData;
-  final List<Map<String, dynamic>> pacificData;
   final List<dynamic> coastLine;
-  final List<dynamic> pacificLine;
   final List<dynamic> globeLine;
   final List<dynamic> ridgeLine;
-  final List<dynamic> pacificRidge;
   final List<dynamic> globeRidge;
   final List<dynamic> trenchLine;
-  final List<dynamic> pacificTrench;
   final List<dynamic> globeTrench;
 
   const ResultTabTop({
@@ -29,15 +26,11 @@ class ResultTabTop extends StatelessWidget {
     required this.listPrincipal,
     this.principalIds,
     required this.maritimeData,
-    required this.pacificData,
     required this.coastLine,
-    required this.pacificLine,
     required this.globeLine,
     required this.ridgeLine,
-    required this.pacificRidge,
     required this.globeRidge,
     required this.trenchLine,
-    required this.pacificTrench,
     required this.globeTrench,
   });
 
@@ -64,12 +57,8 @@ class ResultTabTop extends StatelessWidget {
           ),
           actions: [
             IconButton(
-                onPressed: () {
-/*                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => const MiniMoonHint()));*/
-                },
+                onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const SearchHintPage())),
                 icon: const Icon(Icons.question_mark, color: Colors.blue,))
           ],
           bottom: TabBar(
@@ -88,8 +77,10 @@ class ResultTabTop extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           children: [
             ClassicViewPage(listPrincipal: listPrincipal, principalIds: principalIds, maritimeData: maritimeData,),
-            Atlantic(maritimeData: maritimeData, coastLine: coastLine, ridgeLine: ridgeLine, trenchLine: trenchLine),
-            Pacific(pacificData: pacificData, pacificLine: pacificLine, pacificRidge: pacificRidge, pacificTrench: pacificTrench),
+            for (final ocean in Ocean.values)
+              OceanTimeScene(key: ValueKey(ocean), ocean: ocean,
+                rows: maritimeData, principals: listPrincipal, coast: coastLine,
+                ridges: ridgeLine, trenches: trenchLine),
             OnGlobeView(maritimeData: maritimeData, globeLine: globeLine, globeRidge: globeRidge, globeTrench: globeTrench),
           ],
         ),

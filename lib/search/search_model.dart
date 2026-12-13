@@ -29,15 +29,11 @@ class SearchModel extends ChangeNotifier {
   List<int> principalIds = [];
   List<WithMap> listWithMap = [];
   List<Map<String, dynamic>>? maritimeData;
-  List<Map<String, dynamic>>? pacificData;
   List<dynamic>? coastLine;
-  List<dynamic>? pacificLine;
   List<dynamic>? globeLine;
   List<dynamic>? ridgeLine;
-  List<dynamic>? pacificRidge;
   List<dynamic>? globeRidge;
   List<dynamic>? trenchLine;
-  List<dynamic>? pacificTrench;
   List<dynamic>? globeTrench;
   List<Japanese>? japaneseList;
   List<Target>? targetList;
@@ -117,19 +113,9 @@ class SearchModel extends ChangeNotifier {
       String japaneseName = fetchJapaneseRepository.getJapaneseName(withMap.principalId);
 
       return {
+        "principalId": withMap.principalId,
+        "year": withMap.annee,
         "value": [withMap.longitude, withMap.latitude, withMap.logarithm],
-        "name": fetchJapaneseRepository.isJapaneseLanguage(context)
-            ? japaneseName
-            : withMap.affair,
-      };
-    }).toList();
-
-    pacificData = fetchWithMapRepository.listWithMap.map((withMap) {
-
-      String japaneseName = fetchJapaneseRepository.getJapaneseName(withMap.principalId);
-
-      return {
-        "value": [shiftLongitude(withMap.longitude), withMap.latitude, withMap.logarithm],
         "name": fetchJapaneseRepository.isJapaneseLanguage(context)
             ? japaneseName
             : withMap.affair,
@@ -142,13 +128,6 @@ class SearchModel extends ChangeNotifier {
     final List<dynamic> jsonData = json.decode(jsonString);
     coastLine = jsonData.map((coordinate) => [...coordinate, 0]).toList();
     globeLine = jsonData.map((dataItem) => [dataItem[0], dataItem[1], 7]).toList();
-    pacificLine = jsonData.map((coordinate) {
-      // Ensure that all values are converted to double
-      double longitude = shiftLongitude((coordinate[0] as num).toDouble());
-      double latitude = (coordinate[1] as num).toDouble();
-      return [longitude, latitude, 0.0]; // Add a z-value of 0.0 for 3D compatibility
-    }).toList();
-
     notifyListeners();
   }
 
@@ -157,13 +136,6 @@ class SearchModel extends ChangeNotifier {
     final List<dynamic> jsonData = json.decode(jsonString);
     ridgeLine = jsonData.map((coordinate) => [...coordinate, 0]).toList();
     globeRidge = jsonData.map((dataItem) => [dataItem[0], dataItem[1], 7]).toList();
-    pacificRidge = jsonData.map((coordinate) {
-      // Ensure that all values are converted to double
-      double longitude = shiftLongitude((coordinate[0] as num).toDouble());
-      double latitude = (coordinate[1] as num).toDouble();
-      return [longitude, latitude, 0.0]; // Add a z-value of 0.0 for 3D compatibility
-    }).toList();
-
     notifyListeners();
   }
 
@@ -172,21 +144,7 @@ class SearchModel extends ChangeNotifier {
     final List<dynamic> jsonData = json.decode(jsonString);
     trenchLine = jsonData.map((coordinate) => [...coordinate, 0]).toList();
     globeTrench = jsonData.map((dataItem) => [dataItem[0], dataItem[1], 7]).toList();
-    pacificTrench = jsonData.map((coordinate) {
-      // Ensure that all values are converted to double
-      double longitude = shiftLongitude((coordinate[0] as num).toDouble());
-      double latitude = (coordinate[1] as num).toDouble();
-      return [longitude, latitude, 0.0]; // Add a z-value of 0.0 for 3D compatibility
-    }).toList();
-
     notifyListeners();
-  }
-
-  double shiftLongitude(double longitude) {
-    // Shift the longitude by 205 degrees, and wrap it around using modulo 360
-    double shifted = longitude + 205.0;
-    if (shifted > 180.0) shifted -= 360.0;
-    return shifted;
   }
 
   Future<void> showResult(BuildContext context) async {
@@ -209,15 +167,11 @@ class SearchModel extends ChangeNotifier {
                   listPrincipal: listPrincipal,
                   principalIds: principalIds,
                   maritimeData: maritimeData!,
-                  pacificData: pacificData!,
                   coastLine: coastLine!,
-                  pacificLine: pacificLine!,
                   globeLine: globeLine!,
                   ridgeLine: ridgeLine!,
-                  pacificRidge: pacificRidge!,
                   globeRidge: globeRidge!,
                   trenchLine: trenchLine!,
-                  pacificTrench: pacificTrench!,
                   globeTrench: globeTrench!)
         ));
 

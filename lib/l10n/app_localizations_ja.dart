@@ -120,7 +120,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get searchHintD => 'CLASSIC  年月日、事象名、地名が併記されたふつうの年表です。';
 
   @override
-  String get searchHintE => 'Atlantic / Pacific   XY平面に世界地図、Z軸に沿って時間経過を示す三次元表示です。360°回転できます。横位置の画面でご利用になることを推奨します。';
+  String get searchHintE => 'Atlantic / Pacific　新しい記録ほど上にあります。白い点をタップすると、地図がその年代まで移動し、日付・タイトル・座標が表示されます。左の時間軸をなぞって年代を移動できます。地図は左右のドラッグで回転、上下で傾き、ピンチで拡大・縮小します。地図アイコンで真上から見られます。';
 
   @override
   String get searchHintF => 'Globe  地球儀上に表示する三次元表示です。360°回転できます。時間経過は表示されませんので、他の形式でご確認ください。';
