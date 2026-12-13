@@ -120,7 +120,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchHintD => 'CLASSIC : Une chronologie traditionnelle où la date, le nom de l’événement et le lieu sont affichés ensemble.';
 
   @override
-  String get searchHintE => 'Atlantic / Pacific : Une vue 3D avec une carte du monde sur le plan XY et le passage du temps représenté le long de l’axe Z. La vue est entièrement rotative à 360°. Il est recommandé d’utiliser cet affichage en mode paysage.';
+  String get searchHintE => 'Atlantic / Pacific — Les événements les plus récents se trouvent en haut. Touchez un point blanc pour déplacer la carte à sa date et afficher le titre et les coordonnées. Parcourez le temps sur l’axe de gauche. Faites glisser la carte horizontalement pour la tourner ou verticalement pour l’incliner. Pincez pour zoomer. Touchez l’icône de carte pour la voir de dessus.';
 
   @override
   String get searchHintF => 'Globe : Une vue 3D affichée sur un globe. La vue est entièrement rotative à 360°. Notez que le passage du temps n’est pas affiché dans ce format. Veuillez vous référer aux autres formats pour la progression temporelle.';

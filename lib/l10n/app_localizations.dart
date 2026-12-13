@@ -322,7 +322,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchHintE.
   ///
   /// In en, this message translates to:
-  /// **'Atlantic / Pacific: A 3D view with a world map on the XY plane and the passage of time represented along the Z-axis. The view is fully rotatable in 360°. It is recommended to use this display in landscape mode.'**
+  /// **'Atlantic / Pacific — Newer events appear higher up. Tap a white dot to move the map to its date and see the title and coordinates. Drag along the left timeline to move through time. Drag sideways to rotate, vertically to tilt, or pinch to zoom. Tap the map icon for a view from above.'**
   String get searchHintE;
 
   /// No description provided for @searchHintF.
